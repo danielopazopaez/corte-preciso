@@ -1,10 +1,10 @@
 # install.ps1 — Instala la skill "corte-preciso" en Claude Code (Windows)
 #
-#   irm https://raw.githubusercontent.com/<tu-usuario>/corte-preciso/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.ps1 | iex
 #
 $ErrorActionPreference = "Stop"
 $Skill = "corte-preciso"
-$Repo  = "https://github.com/<tu-usuario>/corte-preciso.git"
+$Repo  = "https://github.com/danielopazopaez/corte-preciso.git"
 $Target = Join-Path $HOME ".claude\skills\$Skill"
 
 Write-Host ""

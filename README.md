@@ -29,17 +29,17 @@ Elimina **silencios**, **muletillas** (`eh`, `mmm`, `este`…), **arranques en f
 
 **Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/<tu-usuario>/corte-preciso/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.ps1 | iex
 ```
 
 **macOS / Linux:**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/<tu-usuario>/corte-preciso/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.sh | bash
 ```
 
 O manual:
 ```bash
-git clone https://github.com/<tu-usuario>/corte-preciso ~/.claude/skills/corte-preciso
+git clone https://github.com/danielopazopaez/corte-preciso ~/.claude/skills/corte-preciso
 ```
 
 Pon tu API key en una variable de entorno `OPENAI_API_KEY`, o en un archivo `.env`.

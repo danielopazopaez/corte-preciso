@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # install.sh — Instala la skill "corte-preciso" en Claude Code (macOS / Linux)
 #
-#   curl -fsSL https://raw.githubusercontent.com/<tu-usuario>/corte-preciso/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.sh | bash
 #
 set -euo pipefail
 SKILL="corte-preciso"
-REPO="https://github.com/<tu-usuario>/corte-preciso.git"
+REPO="https://github.com/danielopazopaez/corte-preciso.git"
 TARGET="$HOME/.claude/skills/$SKILL"
 
 echo ""
