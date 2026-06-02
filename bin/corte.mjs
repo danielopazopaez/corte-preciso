@@ -24,7 +24,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, dirname, basename, extname, resolve } from "node:path";
 import {
   probeVideo, extractAudio, loadEnv, transcribe, detectCuts,
-  applyCuts, buildReport, defaultOutName,
+  getSilences, refineEdges, applyCuts, buildReport, defaultOutName,
 } from "../lib/core.mjs";
 
 // ── args ──
@@ -85,6 +85,13 @@ if (existsSync(P("cuts.json")) && !has("redetect")) {
   console.log("✂️  Usando cuts.json existente (edítalo a mano o usa --redetect).");
 } else {
   cuts = detectCuts(transcript, { ...opts, dur: info.duration });
+  // Recorte de bordes por AUDIO real: elimina colas de silencio que los
+  // timestamps de Whisper no reflejan.
+  if (!existsSync(P("audio.mp3"))) extractAudio(video, P("audio.mp3"));
+  const sils = getSilences(P("audio.mp3"));
+  cuts.keep = refineEdges(cuts.keep, sils, { lead: 0.05, tail: 0.08 });
+  cuts.kept_duration = +cuts.keep.reduce((s, r) => s + (r.end - r.start), 0).toFixed(2);
+  cuts.refined = true;
   writeFileSync(P("cuts.json"), JSON.stringify(cuts, null, 2));
 }
 writeFileSync(P("report.md"), buildReport(cuts));
