@@ -1,0 +1,15 @@
+# Espacios de trabajo por vídeo
+*.corte/
+
+# Secretos
+.env
+*.env
+
+# Salidas de vídeo
+*_cortado.mp4
+
+# Node / OS
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
