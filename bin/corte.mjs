@@ -26,6 +26,7 @@ import {
   probeVideo, extractAudio, loadEnv, transcribe, detectCuts,
   getSilences, refineEdges, applyCuts, buildReport, defaultOutName,
 } from "../lib/core.mjs";
+import { refineDeep } from "../lib/refine.mjs";
 
 // ── args ──
 const argv = process.argv.slice(2);
@@ -83,6 +84,14 @@ let cuts;
 if (existsSync(P("cuts.json")) && !has("redetect")) {
   cuts = JSON.parse(readFileSync(P("cuts.json"), "utf8"));
   console.log("✂️  Usando cuts.json existente (edítalo a mano o usa --redetect).");
+} else if (has("deep")) {
+  // Motor DEEP (2 pasadas): quita silencios internos y elimina repeticiones /
+  // arranques en falso / final incompleto re-transcribiendo cada tramo.
+  if (!key) { console.error("❌ Falta OPENAI_API_KEY (el modo --deep re-transcribe cada tramo)."); process.exit(1); }
+  if (!existsSync(P("audio.mp3"))) extractAudio(video, P("audio.mp3"));
+  console.log("🔬 Modo DEEP: re-transcribiendo tramos para quitar repeticiones y arranques en falso…");
+  cuts = await refineDeep(video, P("audio.mp3"), transcript, key, { srcDur: info.duration, lang: flag("lang") || "es" });
+  writeFileSync(P("cuts.json"), JSON.stringify(cuts, null, 2));
 } else {
   cuts = detectCuts(transcript, { ...opts, dur: info.duration });
   // Recorte de bordes por AUDIO real: elimina colas de silencio que los

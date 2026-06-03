@@ -61,11 +61,21 @@ Salida: `mi-video_cortado.mp4` + carpeta `mi-video.corte/` con el plan y el repo
 ### Opciones útiles
 
 ```bash
+node bin/corte.mjs video.mp4 --deep --apply         # motor 2 pasadas: quita silencios internos + repeticiones intra-frase
 node bin/corte.mjs video.mp4 --apply --mode hdr     # preserva 10-bit para reimportar a CapCut
 node bin/corte.mjs video.mp4 --keep last            # en repeticiones, conserva la última toma
 node bin/corte.mjs video.mp4 --lead 0.15 --tail 0.04 # bordes más holgados al inicio, más secos al final
 node bin/corte.mjs video.mp4 --lang es              # fija el idioma
 ```
+
+### 🔬 Modo `--deep` (recomendado para tomas repetidas)
+
+El modo normal corta por **segmento** de Whisper y no ve las repeticiones que
+Whisper mete *dentro* de un segmento (p. ej. "subtítulos, imágenes, subtítulos,
+imágenes, sonidos…"). `--deep` quita además los **silencios internos** y
+**re-transcribe cada tramo** para eliminar arranques en falso, repeticiones y
+finales incompletos, conservando la última toma buena. Cuesta unas pocas
+transcripciones extra (céntimos) y deja el corte realmente "al grano".
 
 ## 🧠 Cómo decide los cortes
 

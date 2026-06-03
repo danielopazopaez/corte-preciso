@@ -43,6 +43,7 @@ Cortador de vídeo por IA enfocado en **una sola cosa, hecha excelente**: quitar
 | Flag | Qué hace | Def. |
 |---|---|---|
 | `--apply` | Aplica el corte (si no, solo planifica) | — |
+| `--deep` | **Motor 2 pasadas**: quita silencios internos + elimina repeticiones / arranques en falso / final incompleto (re-transcribe cada tramo). Requiere `OPENAI_API_KEY`. | — |
 | `--mode sdr\|hdr\|auto` | Formato de salida. `sdr`=compatible; `hdr`=preserva 10-bit para reimportar a CapCut/editor | `sdr` |
 | `--keep best\|last\|first` | Qué toma conservar en repeticiones (`best`=más completa) | `best` |
 | `--gap <seg>` | Silencio que separa frases (fallback sin segmentos) | `0.45` |
@@ -68,6 +69,24 @@ Síntomas → ajuste:
 5. **Bordes precisos**: cada toma conservada se ancla a sus palabras reales con `lead`/`tail`, eliminando silencios al inicio/fin sin clipear.
 6. **Corte A/V sincronizado**: un solo pase de FFmpeg con `select`/`aselect`.
 
+### Modo DEEP (`--deep`) — recomendado para grabaciones con tomas repetidas
+
+El modo por defecto trabaja a nivel de **segmento** de Whisper, y no ve las
+repeticiones o colas incompletas que Whisper mete **dentro** de un mismo segmento
+(p. ej. "subtítulos, imágenes, subtítulos, imágenes, sonidos…"). `--deep` lo
+resuelve con dos pasadas (`lib/refine.mjs`):
+
+1. Usa los segmentos de Whisper como columna (bordes de frase fiables).
+2. Descarta frases finales **incompletas** ("…") o **sobrantes** (≤2 tokens).
+3. Quita **silencios internos** reales de cada frase (`silencedetect`), no solo los bordes.
+4. **Re-transcribe cada tramo** y elimina **arranques en falso / repeticiones**:
+   una toma se descarta si es prefijo de la siguiente, es igual, o comparte ≥3
+   palabras de arranque (misma frase dicha otra vez). Se conserva la última completa.
+
+Cuesta unas pocas transcripciones extra de Whisper (céntimos), pero deja el corte
+"al grano" sin repeticiones. Verificación: transcribe el resultado y comprueba que
+no quedan frases duplicadas ni colas incompletas.
+
 ## Archivos
 
 ```
@@ -78,7 +97,8 @@ autocorte/
 ├── package.json
 ├── install.sh / install.ps1
 ├── bin/corte.mjs          (CLI)
-└── lib/core.mjs           (transcribe + detect + cut + report)
+├── lib/core.mjs           (transcribe + detect + cut + report)
+└── lib/refine.mjs         (motor --deep: silencios internos + dedup por re-transcripción)
 ```
 
 El espacio de trabajo de cada vídeo vive en `<dir-del-video>/<nombre>.corte/`

@@ -1,6 +1,6 @@
 {
   "name": "autocorte",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Cortador de vídeo por IA: quita silencios, muletillas, arranques en falso y tomas repetidas, conservando la mejor toma. Solo Node + FFmpeg.",
   "type": "module",
   "bin": { "autocorte": "bin/corte.mjs" },
