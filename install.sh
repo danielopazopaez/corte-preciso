@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# install.sh — Instala la skill "corte-preciso" en Claude Code (macOS / Linux)
+# install.sh — Instala la skill "autocorte" en Claude Code (macOS / Linux)
 #
-#   curl -fsSL https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/danielopazopaez/autocorte/main/install.sh | bash
 #
 set -euo pipefail
-SKILL="corte-preciso"
-REPO="https://github.com/danielopazopaez/corte-preciso.git"
+SKILL="autocorte"
+REPO="https://github.com/danielopazopaez/autocorte.git"
 TARGET="$HOME/.claude/skills/$SKILL"
 
 echo ""
-echo "  Instalador: skill 'corte-preciso' para Claude Code"
+echo "  Instalador: skill 'autocorte' para Claude Code"
 echo ""
 
 command -v git  >/dev/null 2>&1 || { echo "  X ERROR: necesitas Git."; exit 1; }

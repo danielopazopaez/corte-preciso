@@ -1,9 +1,9 @@
 ---
-name: corte-preciso
+name: autocorte
 description: Corta vídeos automáticamente y con precisión quirúrgica — elimina silencios, muletillas ("eh", "mmm"), arranques en falso, tartamudeos y tomas repetidas, conservando siempre la mejor toma. Transcribe el audio con timestamps por palabra y decide los cortes; el vídeo original nunca se toca y todo es reversible (plan editable + reporte). Úsala cuando alguien quiera limpiar una grabación bruta, quitar errores al hablar, cortar silencios, o dejar un vídeo "al grano" sin editar a mano. Solo hace CORTE (no subtítulos ni filtros). Triggers: "corta este vídeo", "quítame los silencios", "elimina mis errores", "limpia esta grabación", "quita las muletillas", "deja solo lo bueno", "corte automático", "edita los cortes".
 ---
 
-# ✂️ Corte Preciso
+# ✂️ AutoCorte
 
 Cortador de vídeo por IA enfocado en **una sola cosa, hecha excelente**: quitar lo que sobra.
 
@@ -71,7 +71,7 @@ Síntomas → ajuste:
 ## Archivos
 
 ```
-corte-preciso/
+autocorte/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE                (MIT)

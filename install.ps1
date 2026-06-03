@@ -1,14 +1,14 @@
-# install.ps1 — Instala la skill "corte-preciso" en Claude Code (Windows)
+# install.ps1 — Instala la skill "autocorte" en Claude Code (Windows)
 #
-#   irm https://raw.githubusercontent.com/danielopazopaez/corte-preciso/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/danielopazopaez/autocorte/main/install.ps1 | iex
 #
 $ErrorActionPreference = "Stop"
-$Skill = "corte-preciso"
-$Repo  = "https://github.com/danielopazopaez/corte-preciso.git"
+$Skill = "autocorte"
+$Repo  = "https://github.com/danielopazopaez/autocorte.git"
 $Target = Join-Path $HOME ".claude\skills\$Skill"
 
 Write-Host ""
-Write-Host "  Instalador: skill 'corte-preciso' para Claude Code" -ForegroundColor Cyan
+Write-Host "  Instalador: skill 'autocorte' para Claude Code" -ForegroundColor Cyan
 Write-Host ""
 
 if (-not (Get-Command git -ErrorAction SilentlyContinue)) {

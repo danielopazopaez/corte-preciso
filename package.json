@@ -1,11 +1,11 @@
 {
-  "name": "corte-preciso",
+  "name": "autocorte",
   "version": "1.0.0",
   "description": "Cortador de vídeo por IA: quita silencios, muletillas, arranques en falso y tomas repetidas, conservando la mejor toma. Solo Node + FFmpeg.",
   "type": "module",
-  "bin": { "corte": "bin/corte.mjs" },
+  "bin": { "autocorte": "bin/corte.mjs" },
   "scripts": {
-    "corte": "node bin/corte.mjs"
+    "autocorte": "node bin/corte.mjs"
   },
   "engines": { "node": ">=20" },
   "license": "MIT",
